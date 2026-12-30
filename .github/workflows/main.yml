@@ -14,6 +14,8 @@ jobs:
         run: |
           echo "LARGEST SHARE DIRECTORIES"
           sudo du -xhd1 /usr/share 2>/dev/null | sort -h | tail -20
+            echo "HOSTED TOOL CACHE DETAILS"
+            sudo du -xhd2 /opt/hostedtoolcache 2>/dev/null | sort -h | tail -25
           echo "LARGEST OPT DIRECTORIES"
           sudo du -xhd1 /opt 2>/dev/null | sort -h | tail -20
           echo "LARGEST LOCAL DIRECTORIES"
