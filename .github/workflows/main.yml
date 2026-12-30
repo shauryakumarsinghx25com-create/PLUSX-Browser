@@ -10,15 +10,12 @@ jobs:
   runner-check:
     runs-on: ubuntu-latest
     steps:
-      - name: Inspect cloud disk usage
+      - name: Inspect large directories
         run: |
-          echo "PLUSX DISK ANALYSIS"
-          echo "FREE SPACE:"
-          df -h /
-          echo "ROOT DIRECTORY:"
-          sudo du -xhd1 / 2>/dev/null | sort -h
-          echo "OPT DIRECTORY:"
-          sudo du -xhd1 /opt 2>/dev/null | sort -h
-          echo "USR LOCAL:"
-          sudo du -xhd1 /usr/local 2>/dev/null | sort -h
-          echo "DISK ANALYSIS COMPLETE"
+          echo "PLUSX DEEP DISK ANALYSIS"
+          echo "USR:"
+          sudo du -xhd1 /usr 2>/dev/null | sort -h
+          echo "HOSTED TOOL CACHE:"
+          sudo du -xhd1 /opt/hostedtoolcache 2>/dev/null | sort -h
+          echo "LOCAL LIB:"
+          sudo du -xhd1 /usr/local/lib 2>/dev/null | sort -h
