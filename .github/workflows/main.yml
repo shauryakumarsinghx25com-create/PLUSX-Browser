@@ -10,19 +10,15 @@ jobs:
   runner-check:
     runs-on: ubuntu-latest
     steps:
-      - name: Check cloud environment
+      - name: Inspect cloud disk usage
         run: |
-          echo "PLUSX CLOUD DIAGNOSTICS"
-          echo "CPU:"
-          nproc
-          echo "RAM:"
-          free -h
-          echo "FILESYSTEMS:"
-          df -hT
-          echo "DISKS:"
-          lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS
-          echo "DISK INODES:"
-          df -i /
-          echo "SYSTEM:"
-          uname -a
-          echo "DIAGNOSTICS COMPLETE"
+          echo "PLUSX DISK ANALYSIS"
+          echo "FREE SPACE:"
+          df -h /
+          echo "ROOT DIRECTORY:"
+          sudo du -xhd1 / 2>/dev/null | sort -h
+          echo "OPT DIRECTORY:"
+          sudo du -xhd1 /opt 2>/dev/null | sort -h
+          echo "USR LOCAL:"
+          sudo du -xhd1 /usr/local 2>/dev/null | sort -h
+          echo "DISK ANALYSIS COMPLETE"
