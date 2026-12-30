@@ -10,12 +10,11 @@ jobs:
   runner-check:
     runs-on: ubuntu-latest
     steps:
-      - name: Inspect build dependencies
+      - name: Find safe cleanup candidates
         run: |
-          echo "PLUSX BUILD DEPENDENCY ANALYSIS"
-          echo "USR SHARE:"
-          sudo du -xhd1 /usr/share 2>/dev/null | sort -h
-          echo "ANDROID SDK:"
-          sudo du -xhd2 /usr/local/lib/android 2>/dev/null | sort -h
-          echo "USR LIB:"
-          sudo du -xhd1 /usr/lib 2>/dev/null | sort -h
+          echo "LARGEST SHARE DIRECTORIES"
+          sudo du -xhd1 /usr/share 2>/dev/null | sort -h | tail -20
+          echo "LARGEST OPT DIRECTORIES"
+          sudo du -xhd1 /opt 2>/dev/null | sort -h | tail -20
+          echo "LARGEST LOCAL DIRECTORIES"
+          sudo du -xhd1 /usr/local 2>/dev/null | sort -h | tail -20
