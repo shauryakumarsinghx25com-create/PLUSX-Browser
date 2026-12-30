@@ -20,3 +20,8 @@ jobs:
           sudo du -xhd1 /opt 2>/dev/null | sort -h | tail -20
           echo "LARGEST LOCAL DIRECTORIES"
           sudo du -xhd1 /usr/local 2>/dev/null | sort -h | tail -20
+            echo "CHECKING CLEANUP TARGETS"
+            command -v swift || true
+            command -v dotnet || true
+            echo "CURRENT FREE SPACE"
+            df -h /
