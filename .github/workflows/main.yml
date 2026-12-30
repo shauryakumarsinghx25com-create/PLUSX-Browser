@@ -1,4 +1,3 @@
-
 name: PLUSX Cloud Runner Check
 
 on:
@@ -10,19 +9,20 @@ on:
 jobs:
   runner-check:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Check cloud computer
+      - name: Check cloud environment
         run: |
-          echo "PLUSX CLOUD BUILD SYSTEM"
-          echo "Checking cloud environment..."
+          echo "PLUSX CLOUD DIAGNOSTICS"
           echo "CPU:"
           nproc
           echo "RAM:"
           free -h
-          echo "STORAGE:"
-          df -h /
+          echo "FILESYSTEMS:"
+          df -hT
+          echo "DISKS:"
+          lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS
+          echo "DISK INODES:"
+          df -i /
           echo "SYSTEM:"
           uname -a
-          echo "PLUSX CLOUD CHECK COMPLETE"
-          
+          echo "DIAGNOSTICS COMPLETE"
